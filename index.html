@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>云深の小窝</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var theme = localStorage.getItem('_theme') || 'light';
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      var MOBILE_BREAKPOINT = 900;
+      function checkMobile() {
+        var saved = localStorage.getItem('_display_mode');
+        if (saved === 'mobile') return true;
+        if (saved === 'desktop') return false;
+        return window.innerWidth <= MOBILE_BREAKPOINT;
+      }
+      function applyMobileClass() {
+        if (checkMobile()) {
+          document.documentElement.classList.add('is-mobile');
+        } else {
+          document.documentElement.classList.remove('is-mobile');
+        }
+      }
+      applyMobileClass();
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="site-header" id="siteHeader">
+      <div class="nav">
+        <a href="#" class="logo" data-page="home">云深の小窝</a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links">
+          <a href="#" data-page="home" class="is-active">主页</a>
+          <a href="#" data-page="about">关于</a>
+          <a href="#" data-page="work">作品</a>
+          <a href="#" data-page="tools">工具</a>
+          <a href="#" data-page="contact">联系</a>
+          <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <span id="navConsole" class="nav-console" style="display:none;"><a href="#" id="consoleBtn">⚙ 控制台</a></span>
+        </nav>
+      </div>
+    </header>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+      <div class="sidebar-header">
+        <span class="sidebar-title">云深の小窝</span>
+        <button class="sidebar-close" id="sidebarClose" aria-label="关闭">×</button>
+      </div>
+      <nav class="sidebar-links">
+        <a href="#" data-page="home" class="sidebar-link is-active">主页</a>
+        <a href="#" data-page="about" class="sidebar-link">关于</a>
+        <a href="#" data-page="work" class="sidebar-link">作品</a>
+        <a href="#" data-page="tools" class="sidebar-link">工具</a>
+        <a href="#" data-page="contact" class="sidebar-link">联系</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="sidebarConsole" style="display:none; margin-bottom:0.75rem;">
+          <button class="sidebar-theme" id="sidebarConsoleBtn" style="width:100%; height:auto; padding:0.75rem 1rem; border-radius:10px; display:flex; align-items:center; justify-content:center; gap:0.5rem; font-size:0.95rem; background:var(--color-accent); color:#fff; border:none; cursor:pointer;">⚙ 控制台</button>
+        </div>
+        <button class="theme-toggle sidebar-theme" id="sidebarThemeToggle" aria-label="切换主题"><span>切换主题</span></button>
+      </div>
+    </aside>
+    <div id="consolePanel" class="console-panel" aria-hidden="true">
+      <div class="console-header">
+        <span class="console-title">终端仪表盘 · 控制台</span>
+        <button class="console-close" id="consoleClose" aria-label="关闭">×</button>
+      </div>
+      <div class="console-body" id="consoleBody"></div>
+      <div class="console-footer">
+        <input type="text" class="console-input" id="consoleInput" placeholder="输入命令：help 查看列表" autocomplete="off" spellcheck="false">
+        <button class="console-send" id="consoleSend">发送</button>
+      </div>
+    </div>
+    <div class="theme-transition" id="themeTransition" aria-hidden="true"></div>
+    <main class="spa-container">
+      <section class="spa-page spa-page-home is-active" id="pageHome">
+        <section class="hero" id="hero">
+          <div class="hero-bg" id="heroBg"></div>
+          <div class="hero-bg-mask"></div>
+          <div class="container hero-inner">
+            <img class="hero-avatar" id="heroAvatar"
+                 src="User/avatar.png"
+                 alt="头像"
+                 data-fallback-idx="0"
+                 data-real-src="User/avatar.png"
+                 onerror="(function(img){if(!img)return;var fb='data:image/svg+xml;utf8,'+encodeURIComponent('%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23667eea%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23764ba2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22200%22 height=%22200%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%22100%22 cy=%2278%22 r=%2236%22 fill=%22rgba(255,255,255,0.9)%22/%3E%3Cellipse cx=%22100%22 cy=%22176%22 rx=%2260%22 ry=%2250%22 fill=%22rgba(255,255,255,0.9)%22/%3E%3Ctext x=%22100%22 y=%22108%22 font-family=%22Segoe UI, Microsoft YaHei, sans-serif%22 font-size=%2250%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23667eea%22%3E云%3C/text%3E%3C/svg%3E');img.onerror=function(){img.onerror=null;img.src=fb;};window.__avatarFallback?window.__avatarFallback(img):(img.onerror=null,img.src=fb);})(this);" />
+            <p class="hero-greeting">OWO，我是</p>
+            <h1 class="hero-title">云深YUN</h1>
+            <p class="hero-subtitle">咦，这里是哪里啊...</p>
+            <div class="hero-actions">
+              <a href="#" class="btn btn-primary" data-page="work">查看作品</a>
+              <a href="#" class="btn btn-secondary" data-page="about">关于我</a>
+            </div>
+          </div>
+          <div class="hero-footer">
+            <p>&copy; 2026 云深YUN. All rights reserved.</p>
+          </div>
+        </section>
+      </section>
+      <section class="spa-page spa-page-about" id="pageAbout">
+        <section class="about-header">
+          <div class="container">
+            <h1 class="about-title">关于我</h1>
+            <p class="about-subtitle">嘿嘿，这里是云深，音游吃一枚，平日里除了写一些小项目外，闲来无事就会打音游😍 还爱好旅游，不喜欢人多的景点，喜欢看风景!!!🤗</p>
+          </div>
+        </section>
+        <section class="about-content">
+          <div class="container">
+            <div class="about-grid">
+              <div class="about-card"><h3 class="about-card-title">✨ 技能</h3><p class="section-text">编程、音游、以及各种有趣的小玩意</p></div>
+              <div class="about-card"><h3 class="about-card-title">🎮 爱好</h3><p class="section-text">打音游、旅游、写代码、看风景</p></div>
+              <div class="about-card"><h3 class="about-card-title">💡 格言</h3><p class="section-text">做自己喜欢的事，享受每一个当下</p></div>
+              <div class="about-card"><h3 class="about-card-title">🌏 坐标</h3><p class="section-text">某个热爱生活的角落</p></div>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="spa-page spa-page-work" id="pageWork">
+        <section class="work-header">
+          <div class="container">
+            <h1 class="work-title">我的作品</h1>
+            <p class="work-subtitle">一些我做过的有趣的小项目 ✨</p>
+          </div>
+        </section>
+        <section class="work-content">
+          <div class="container">
+            <div class="work-grid">
+              <a href="#" class="work-card">
+                <div class="work-card-cover" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"><span class="work-card-emoji">🚀</span></div>
+                <div class="work-card-body"><h3 class="work-card-title">项目 1</h3><p class="work-card-desc">一个酷炫的小作品，详情后续更新~</p></div>
+              </a>
+              <a href="#" class="work-card">
+                <div class="work-card-cover" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"><span class="work-card-emoji">🎨</span></div>
+                <div class="work-card-body"><h3 class="work-card-title">项目 2</h3><p class="work-card-desc">敬请期待更多精彩内容~</p></div>
+              </a>
+              <a href="#" class="work-card">
+                <div class="work-card-cover" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"><span class="work-card-emoji">💻</span></div>
+                <div class="work-card-body"><h3 class="work-card-title">项目 3</h3><p class="work-card-desc">不断更新中，敬请期待...</p></div>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="spa-page spa-page-tools" id="pageTools">
+        <section class="tools-header">
+          <div class="container">
+            <h1 class="tools-title">工具箱</h1>
+            <p class="tools-subtitle">这里的工具内容等待后续添加 🛠️</p>
+          </div>
+        </section>
+        <section class="tools-content">
+          <div class="container">
+            <div class="tools-placeholder">
+              <p>🚧 工具区建设中...</p>
+              <p style="font-size: 0.95rem; opacity: 0.6;">草图就绪后立即上线</p>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="spa-page spa-page-contact" id="pageContact">
+        <section class="contact-header">
+          <div class="container">
+            <h1 class="contact-title">联系我</h1>
+            <p class="contact-subtitle">随时欢迎交流~ 🤝</p>
+          </div>
+        </section>
+        <section class="contact-content">
+          <div class="container">
+            <div class="contact-links">
+              <a href="#" class="contact-link"><span class="contact-icon">📧</span><span>邮箱：待补充</span></a>
+              <a href="#" class="contact-link"><span class="contact-icon">💬</span><span>QQ：待补充</span></a>
+              <a href="#" class="contact-link"><span class="contact-icon">🐙</span><span>GitHub：待补充</span></a>
+              <a href="#" class="contact-link"><span class="contact-icon">🎵</span><span>其他联系方式：待补充</span></a>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+    <script id="api-config" type="text/plain">https://furry.axzt.top
+https://api.furry.ist/furry-img/?mode=box</script>
+  <script src="script.js"></script>
+</body>
+</html>
